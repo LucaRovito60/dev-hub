@@ -95,20 +95,11 @@ export const site: SiteConfig = {
     items: [
       'Building Hybrid AI, an AI copilot for trading',
       'Studying Computer Engineering',
-      'Shipping small open-source tools, like this page',
+      'Shipping TokenMap, a token map of your repo for AI coding agents',
     ],
   },
 
   projects: [
-    {
-      name: 'TokenMap',
-      // Description to be added closer to launch.
-      status: { label: 'Coming soon', tone: 'soon' },
-      note: { text: 'Launching 8 January 2027', datetime: '2027-01-08' },
-      featured: true,
-      hidden: true, // revealed at launch
-      // href: 'https://github.com/LucaRovito60/tokenmap', // when the repo is public
-    },
     {
       name: 'Hybrid AI',
       description:
@@ -117,6 +108,15 @@ export const site: SiteConfig = {
       tags: ['Python', 'FastAPI', 'PostgreSQL', 'Docker'],
       featured: true,
       art: 'chart',
+    },
+    {
+      name: 'TokenMap',
+      description:
+        "See where your repo's tokens go: a terminal summary and a zoomable treemap, 100% local. Find the heavy files before an AI coding agent reads them.",
+      status: { label: 'Public preview · v0.9', tone: 'soon' },
+      note: { text: 'Launching 8 January 2027', datetime: '2027-01-08' },
+      tags: ['TypeScript', 'Node.js', 'CLI', 'npm'],
+      href: 'https://github.com/LucaRovito60/repo-tokenmap',
     },
     {
       name: 'DocMind',
@@ -133,6 +133,7 @@ export const site: SiteConfig = {
       status: { label: 'Hackathon', tone: 'live' },
       tags: ['Python', 'Jupyter', 'Data analysis'],
       href: 'https://github.com/LucaRovito60/GenderHack_Serendipity',
+      hidden: true, // replaced by TokenMap on the page
     },
   ],
 
