@@ -32,7 +32,7 @@ const linkProps = href ? { href, target: '_blank', rel: 'noopener noreferrer' } 
   <div>
     {featured && <p class="mb-1 text-xs font-medium uppercase tracking-widest text-neutral-400">Featured</p>}
     <h2 class:list={['font-semibold tracking-tight text-neutral-50', featured ? 'text-3xl' : 'text-xl']}>{name}</h2>
-    <p class="mt-2 text-pretty text-neutral-400">{description}</p>
+    {description && <p class="mt-2 text-pretty text-neutral-400">{description}</p>}
     {note && (
       <p class="mt-4 text-sm font-medium text-neutral-200">
         {note.datetime ? <time datetime={note.datetime}>{note.text}</time> : note.text}

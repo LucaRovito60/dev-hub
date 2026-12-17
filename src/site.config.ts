@@ -8,8 +8,8 @@ export type StatusTone = 'soon' | 'wip' | 'live';
 
 export interface Project {
   name: string;
-  /** One or two short sentences. */
-  description: string;
+  /** One or two short sentences. Optional while a project is still under wraps. */
+  description?: string;
   status: {
     label: string;
     tone: StatusTone;
@@ -67,17 +67,15 @@ export const site: SiteConfig = {
   projects: [
     {
       name: 'TokenMap',
-      // TODO(content): one-line description from Luca.
-      description: 'My next project, built in public.',
+      // Description to be added closer to launch.
       status: { label: 'Coming soon', tone: 'soon' },
       note: { text: 'Launching 8 January 2027', datetime: '2027-01-08' },
       featured: true,
       // href: 'https://github.com/LucaRovito60/tokenmap', // when the repo is public
     },
     {
-      name: 'Everyday AI',
-      // TODO(content): one-line description from Luca.
-      description: 'Small experiments with AI for everyday tasks.',
+      name: 'Hybrid AI',
+      description: 'An AI copilot for trading.',
       status: { label: 'Work in progress', tone: 'wip' },
     },
   ],
