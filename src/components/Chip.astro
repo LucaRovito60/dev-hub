@@ -1,0 +1,17 @@
+---
+/** Small rounded label used for interests, stack items and project tags. */
+interface Props {
+  size?: 'sm' | 'md';
+}
+
+const { size = 'md' } = Astro.props;
+---
+
+<li
+  class:list={[
+    'rounded-full bg-white/5 text-neutral-300 ring-1 ring-inset ring-white/10',
+    size === 'sm' ? 'px-2 py-0.5 text-xs' : 'px-3 py-1 text-sm',
+  ]}
+>
+  <slot />
+</li>

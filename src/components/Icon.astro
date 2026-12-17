@@ -1,7 +1,9 @@
 ---
 /** Small inline SVG icons (stroke style), so no icon library is needed. */
+import type { IconName } from '../site.config';
+
 interface Props {
-  name: 'github' | 'instagram' | 'arrow';
+  name: IconName;
   class?: string;
 }
 
@@ -31,6 +33,31 @@ const { name, class: className = 'size-5' } = Astro.props;
       <rect x="2" y="2" width="20" height="20" rx="5" />
       <circle cx="12" cy="12" r="4" />
       <path d="M17.5 6.5h.01" />
+    </>
+  )}
+  {name === 'linkedin' && (
+    <>
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+      <rect x="2" y="9" width="4" height="12" />
+      <circle cx="4" cy="4" r="2" />
+    </>
+  )}
+  {name === 'x' && (
+    <>
+      <path d="M4 4l11.733 16h4.267l-11.733-16z" />
+      <path d="M4 20l6.768-6.768m2.46-2.46L20 4" />
+    </>
+  )}
+  {name === 'mail' && (
+    <>
+      <rect x="2" y="4" width="20" height="16" rx="2" />
+      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+    </>
+  )}
+  {name === 'pin' && (
+    <>
+      <path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0" />
+      <circle cx="12" cy="10" r="3" />
     </>
   )}
   {name === 'arrow' && (

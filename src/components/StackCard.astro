@@ -1,0 +1,18 @@
+---
+import type { SiteConfig } from '../site.config';
+import Chip from './Chip.astro';
+
+interface Props {
+  stack: NonNullable<SiteConfig['stack']>;
+  class?: string;
+}
+
+const { stack, class: className } = Astro.props;
+---
+
+<section class:list={['card', className]} aria-labelledby="stack-title">
+  <h2 id="stack-title" class="text-xs font-medium uppercase tracking-widest text-neutral-400">{stack.title}</h2>
+  <ul class="mt-4 flex flex-wrap gap-2">
+    {stack.items.map((item) => <Chip>{item}</Chip>)}
+  </ul>
+</section>

@@ -1,0 +1,30 @@
+---
+import type { SiteConfig } from '../site.config';
+
+interface Props {
+  now: NonNullable<SiteConfig['now']>;
+  class?: string;
+}
+
+const { now, class: className } = Astro.props;
+---
+
+<section class:list={['card', className]} aria-labelledby="now-title">
+  <h2 id="now-title" class="flex items-center gap-2 text-xs font-medium uppercase tracking-widest text-neutral-400">
+    <span class="relative flex size-2" aria-hidden="true">
+      <span class="absolute inline-flex size-full rounded-full bg-emerald-400 opacity-60 motion-safe:animate-ping"></span>
+      <span class="relative inline-flex size-2 rounded-full bg-emerald-400"></span>
+    </span>
+    {now.title}
+  </h2>
+  <ul class="mt-4 space-y-2">
+    {
+      now.items.map((item) => (
+        <li class="flex gap-2 text-neutral-200">
+          <span class="text-emerald-400" aria-hidden="true">→</span>
+          {item}
+        </li>
+      ))
+    }
+  </ul>
+</section>

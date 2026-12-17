@@ -1,0 +1,33 @@
+---
+import type { SiteConfig } from '../site.config';
+import Icon from './Icon.astro';
+
+interface Props {
+  contact: NonNullable<SiteConfig['contact']>;
+  class?: string;
+}
+
+const { contact, class: className } = Astro.props;
+---
+
+<a
+  href={`mailto:${contact.email}`}
+  class:list={[
+    'card card-link group flex flex-col gap-4 bg-gradient-to-br from-sky-500/15 via-neutral-900 to-neutral-900 sm:flex-row sm:items-center sm:justify-between',
+    className,
+  ]}
+>
+  <div class="flex items-start gap-4">
+    <span class="grid size-11 shrink-0 place-items-center rounded-2xl bg-white/5 ring-1 ring-white/10">
+      <Icon name="mail" class="size-5 text-sky-300" />
+    </span>
+    <div>
+      <h2 class="text-xl font-semibold tracking-tight text-neutral-50">{contact.title}</h2>
+      <p class="mt-1 text-pretty text-neutral-400">{contact.text}</p>
+    </div>
+  </div>
+  <span class="inline-flex items-center gap-2 self-start rounded-full bg-neutral-50 px-4 py-2 text-sm font-medium text-neutral-950 transition group-hover:bg-white sm:self-center">
+    <span class="break-all">{contact.email}</span>
+    <Icon name="arrow" class="size-4 shrink-0" />
+  </span>
+</a>

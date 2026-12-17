@@ -6,6 +6,8 @@
 /** Visual tone of a project's status badge. */
 export type StatusTone = 'soon' | 'wip' | 'live';
 
+export type IconName = 'github' | 'instagram' | 'linkedin' | 'x' | 'mail' | 'arrow' | 'pin';
+
 export interface Project {
   name: string;
   /** One or two short sentences. Optional while a project is still under wraps. */
@@ -14,16 +16,20 @@ export interface Project {
     label: string;
     tone: StatusTone;
   };
-  /** Optional detail under the status, e.g. a launch date. */
+  /** Optional detail under the description, e.g. a launch date. */
   note?: {
     text: string;
     /** Machine-readable date (YYYY-MM-DD) if `text` is a date. */
     datetime?: string;
   };
+  /** Small chips with the main technologies. */
+  tags?: string[];
   /** Leave undefined while there is nothing public to link to. */
   href?: string;
   /** Featured projects get the large card. */
   featured?: boolean;
+  /** Optional decorative illustration on the card. */
+  art?: 'chart';
   /** Keep the project in the config but leave it off the page. */
   hidden?: boolean;
 }
@@ -32,7 +38,7 @@ export interface SocialLink {
   label: string;
   handle: string;
   href: string;
-  icon: 'github' | 'instagram';
+  icon: IconName;
 }
 
 export interface SiteConfig {
@@ -47,12 +53,23 @@ export interface SiteConfig {
   profile: {
     name: string;
     tagline: string;
-    /** Shown in the avatar circle (1-2 letters). */
+    /** Shown in the avatar circle (1-2 letters) when there is no photo. */
     initials: string;
+    /** Optional photo in public/, e.g. { src: '/avatar.jpg', alt: 'Portrait of ...' }. */
+    avatar?: { src: string; alt: string };
+    location?: string;
+    /** Shown as chips under the tagline. */
+    interests?: string[];
   };
+  /** "What I'm doing now" card. */
+  now?: { title: string; items: string[] };
   projects: Project[];
+  /** Tools and languages, shown as chips. */
+  stack?: { title: string; items: string[] };
   links: SocialLink[];
-  footer: string;
+  /** Wide call-to-action card at the bottom. */
+  contact?: { title: string; text: string; email: string };
+  footer: { text: string; link?: { label: string; href: string } };
 }
 
 export const site: SiteConfig = {
@@ -67,9 +84,19 @@ export const site: SiteConfig = {
 
   profile: {
     name: 'Luca Rovito',
-    tagline:
-      'Computer Engineering student building Hybrid AI, a trading copilot, and other AI tools. Into finance, AI and cybersecurity.',
+    tagline: 'Computer Engineering student building Hybrid AI, a trading copilot, and other AI tools.',
     initials: 'LR',
+    location: 'Lecce, Italy',
+    interests: ['Finance', 'AI', 'Cybersecurity'],
+  },
+
+  now: {
+    title: 'Now',
+    items: [
+      'Building Hybrid AI, an AI copilot for trading',
+      'Studying Computer Engineering',
+      'Shipping small open-source tools, like this page',
+    ],
   },
 
   projects: [
@@ -84,10 +111,49 @@ export const site: SiteConfig = {
     },
     {
       name: 'Hybrid AI',
-      description: 'An AI copilot for trading.',
+      description:
+        'My main project: technical-analysis tools with a broker-style dashboard, live prices and indicator charts for indices, forex, commodities, stocks and crypto.',
       status: { label: 'Work in progress', tone: 'wip' },
+      tags: ['Python', 'FastAPI', 'PostgreSQL', 'Docker'],
+      featured: true,
+      art: 'chart',
+    },
+    {
+      name: 'DocMind',
+      description:
+        'Local multi-agent system to load and query large sets of documents. Runs 100% offline on Apple Silicon: no data leaves the machine.',
+      status: { label: 'Open source', tone: 'live' },
+      tags: ['Python', 'LangChain', 'ChromaDB', 'Gradio'],
+      href: 'https://github.com/LucaRovito60/docmind',
+    },
+    {
+      name: 'Mind the Gap',
+      description:
+        "Gender Hack 2025 team project: data analysis of the \"leaky pipeline\" of women in Italy's tech sector, from degree to boardroom.",
+      status: { label: 'Hackathon', tone: 'live' },
+      tags: ['Python', 'Jupyter', 'Data analysis'],
+      href: 'https://github.com/LucaRovito60/GenderHack_Serendipity',
     },
   ],
+
+  stack: {
+    title: 'Stack',
+    items: [
+      'Python',
+      'TypeScript',
+      'C',
+      'Bash',
+      'FastAPI',
+      'PostgreSQL',
+      'Docker',
+      'LangChain',
+      'ChromaDB',
+      'Jupyter',
+      'Astro',
+      'Tailwind CSS',
+      'Git',
+    ],
+  },
 
   links: [
     {
@@ -97,12 +163,33 @@ export const site: SiteConfig = {
       icon: 'github',
     },
     {
+      label: 'LinkedIn',
+      handle: 'Luca Rovito',
+      href: 'https://www.linkedin.com/in/luca-rovito-730411267/',
+      icon: 'linkedin',
+    },
+    {
       label: 'Instagram',
       handle: '@luca__r__',
       href: 'https://www.instagram.com/luca__r__/',
       icon: 'instagram',
     },
+    {
+      label: 'X',
+      handle: '@RovitoLuca',
+      href: 'https://x.com/RovitoLuca',
+      icon: 'x',
+    },
   ],
 
-  footer: 'Built with Astro · open source on GitHub',
+  contact: {
+    title: 'Get in touch',
+    text: 'Projects, collaborations or just a chat about AI and finance: write me.',
+    email: 'lucarovito60@gmail.com',
+  },
+
+  footer: {
+    text: 'Built with Astro',
+    link: { label: 'source on GitHub', href: 'https://github.com/LucaRovito60/dev-hub' },
+  },
 };

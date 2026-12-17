@@ -1,25 +1,57 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import ProfileCard from '../components/ProfileCard.astro';
+import NowCard from '../components/NowCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import StackCard from '../components/StackCard.astro';
 import LinkCard from '../components/LinkCard.astro';
+import ContactCard from '../components/ContactCard.astro';
 import { site } from '../site.config';
 
 const visible = site.projects.filter((p) => !p.hidden);
 const featured = visible.filter((p) => p.featured);
 const others = visible.filter((p) => !p.featured);
+
+// The first two links sit next to the "Now" card on wide screens, the rest next to "Stack".
+const topLinks = site.links.slice(0, 2);
+const moreLinks = site.links.slice(2);
 ---
 
 <Layout>
-  <main class="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-16">
-    <!-- Bento grid: 2 columns on phones, 4 on wider screens. -->
-    <div class="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
+  <main class="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-16">
+    <!--
+      Bento grid: 2 columns on phones, 4 on wider screens.
+      grid-flow-dense lets small tiles fill gaps left by the big ones.
+    -->
+    <div class="grid grid-flow-dense grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
       <ProfileCard profile={site.profile} class="col-span-2 md:row-span-2" />
+      {site.now && <NowCard now={site.now} class="col-span-2" />}
+      {topLinks.map((link) => <LinkCard link={link} class="col-span-1" />)}
+
       {featured.map((project) => <ProjectCard project={project} class="col-span-2 md:row-span-2" />)}
       {others.map((project) => <ProjectCard project={project} class="col-span-2" />)}
-      {site.links.map((link) => <LinkCard link={link} class="col-span-1" />)}
+
+      {site.stack && <StackCard stack={site.stack} class="col-span-2" />}
+      {moreLinks.map((link) => <LinkCard link={link} class="col-span-1" />)}
+
+      {site.contact && <ContactCard contact={site.contact} class="col-span-2 md:col-span-4" />}
     </div>
 
-    <footer class="mt-8 text-center text-sm text-neutral-400">{site.footer}</footer>
+    <footer class="mt-8 text-center text-sm text-neutral-400">
+      {site.footer.text}
+      {
+        site.footer.link && (
+          <>
+            {' · '}
+            <a
+              href={site.footer.link.href}
+              class="underline decoration-neutral-600 underline-offset-4 hover:text-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
+            >
+              {site.footer.link.label}
+            </a>
+          </>
+        )
+      }
+    </footer>
   </main>
 </Layout>
