@@ -32,7 +32,12 @@ const moreLinks = site.links.slice(2);
       {others.map((project) => <ProjectCard project={project} class="col-span-2" />)}
 
       {site.stack && <StackCard stack={site.stack} class="col-span-2" />}
-      {moreLinks.map((link) => <LinkCard link={link} class="col-span-1" />)}
+      {
+        moreLinks.map((link, i) => (
+          // An odd last tile stretches so the row has no hole.
+          <LinkCard link={link} class={moreLinks.length % 2 === 1 && i === moreLinks.length - 1 ? 'col-span-2' : 'col-span-1'} />
+        ))
+      }
 
       {site.contact && <ContactCard contact={site.contact} class="col-span-2 md:col-span-4" />}
     </div>

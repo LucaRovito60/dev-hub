@@ -174,12 +174,6 @@ export const site: SiteConfig = {
       href: 'https://www.instagram.com/luca__r__/',
       icon: 'instagram',
     },
-    {
-      label: 'X',
-      handle: '@RovitoLuca',
-      href: 'https://x.com/RovitoLuca',
-      icon: 'x',
-    },
   ],
 
   contact: {
