@@ -1,0 +1,27 @@
+---
+import type { SocialLink } from '../site.config';
+import Icon from './Icon.astro';
+
+interface Props {
+  link: SocialLink;
+  class?: string;
+}
+
+const { link, class: className } = Astro.props;
+---
+
+<a
+  href={link.href}
+  target="_blank"
+  rel="me noopener noreferrer"
+  class:list={['card card-link group flex flex-col justify-between gap-6', className]}
+>
+  <div class="flex items-start justify-between">
+    <Icon name={link.icon} class="size-6 text-neutral-200" />
+    <Icon name="arrow" class="size-4 text-neutral-500 transition group-hover:text-neutral-200" />
+  </div>
+  <div>
+    <p class="font-semibold text-neutral-50">{link.label}</p>
+    <p class="truncate text-sm text-neutral-400">{link.handle}</p>
+  </div>
+</a>

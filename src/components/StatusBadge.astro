@@ -1,0 +1,23 @@
+---
+import type { StatusTone } from '../site.config';
+
+interface Props {
+  label: string;
+  tone: StatusTone;
+}
+
+const { label, tone } = Astro.props;
+
+// Each tone maps to a text colour and a dot colour; text stays AA on the dark card.
+const tones: Record<StatusTone, { text: string; dot: string }> = {
+  soon: { text: 'text-emerald-300 bg-emerald-400/10 ring-emerald-400/30', dot: 'bg-emerald-400' },
+  wip: { text: 'text-amber-300 bg-amber-400/10 ring-amber-400/30', dot: 'bg-amber-400' },
+  live: { text: 'text-sky-300 bg-sky-400/10 ring-sky-400/30', dot: 'bg-sky-400' },
+};
+const t = tones[tone];
+---
+
+<span class:list={['inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset', t.text]}>
+  <span class:list={['size-1.5 rounded-full', t.dot]} aria-hidden="true"></span>
+  {label}
+</span>

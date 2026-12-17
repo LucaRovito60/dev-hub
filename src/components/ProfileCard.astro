@@ -1,0 +1,23 @@
+---
+import type { SiteConfig } from '../site.config';
+
+interface Props {
+  profile: SiteConfig['profile'];
+  class?: string;
+}
+
+const { profile, class: className } = Astro.props;
+---
+
+<header class:list={['card flex flex-col justify-between gap-6', className]}>
+  <div
+    class="grid size-14 place-items-center rounded-full bg-gradient-to-br from-emerald-400 to-sky-500 text-lg font-bold text-neutral-950"
+    aria-hidden="true"
+  >
+    {profile.initials}
+  </div>
+  <div>
+    <h1 class="text-2xl font-semibold tracking-tight text-neutral-50 sm:text-3xl">{profile.name}</h1>
+    <p class="mt-2 text-pretty text-neutral-400">{profile.tagline}</p>
+  </div>
+</header>

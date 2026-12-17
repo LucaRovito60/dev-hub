@@ -1,9 +1,24 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import ProfileCard from '../components/ProfileCard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import LinkCard from '../components/LinkCard.astro';
+import { site } from '../site.config';
+
+const featured = site.projects.filter((p) => p.featured);
+const others = site.projects.filter((p) => !p.featured);
 ---
 
-<Layout title="Dev Hub">
-  <main class="mx-auto flex min-h-dvh max-w-md items-center justify-center p-6">
-    <h1 class="text-3xl font-semibold tracking-tight">Dev Hub · live on Vercel</h1>
+<Layout>
+  <main class="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-16">
+    <!-- Bento grid: 2 columns on phones, 4 on wider screens. -->
+    <div class="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
+      <ProfileCard profile={site.profile} class="col-span-2 md:row-span-2" />
+      {featured.map((project) => <ProjectCard project={project} class="col-span-2 md:row-span-2" />)}
+      {others.map((project) => <ProjectCard project={project} class="col-span-2" />)}
+      {site.links.map((link) => <LinkCard link={link} class="col-span-1" />)}
+    </div>
+
+    <footer class="mt-8 text-center text-sm text-neutral-400">{site.footer}</footer>
   </main>
 </Layout>
