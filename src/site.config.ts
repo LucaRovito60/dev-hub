@@ -55,12 +55,12 @@ export const site: SiteConfig = {
   url: 'https://dev-hub-liart.vercel.app',
   lang: 'en',
   title: 'Luca Rovito · Dev Hub',
-  description: 'Projects and links of Luca Rovito, Computer Engineering student.',
+  description: 'Luca Rovito: Computer Engineering student building AI tools. Projects and links.',
 
   profile: {
     name: 'Luca Rovito',
-    // TODO(content): confirm tagline with Luca.
-    tagline: 'Computer Engineering student building AI tools in public.',
+    tagline:
+      'Computer Engineering student building Hybrid AI, a trading copilot, and other AI tools. Into finance, AI and cybersecurity.',
     initials: 'LR',
   },
 
@@ -91,9 +91,8 @@ export const site: SiteConfig = {
     },
     {
       label: 'Instagram',
-      // TODO(content): real handle from Luca.
-      handle: '@instagram',
-      href: 'https://www.instagram.com/',
+      handle: '@luca__r__',
+      href: 'https://www.instagram.com/luca__r__/',
       icon: 'instagram',
     },
   ],
