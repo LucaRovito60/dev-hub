@@ -24,6 +24,8 @@ export interface Project {
   href?: string;
   /** Featured projects get the large card. */
   featured?: boolean;
+  /** Keep the project in the config but leave it off the page. */
+  hidden?: boolean;
 }
 
 export interface SocialLink {
@@ -36,6 +38,8 @@ export interface SocialLink {
 export interface SiteConfig {
   /** Public URL of the deployed page, used for canonical and Open Graph tags. */
   url: string;
+  /** Link-preview image (1200x630) in public/, used for Open Graph. */
+  ogImage: { src: string; alt: string };
   /** BCP 47 language tag of the page content. */
   lang: string;
   title: string;
@@ -53,6 +57,10 @@ export interface SiteConfig {
 
 export const site: SiteConfig = {
   url: 'https://dev-hub-liart.vercel.app',
+  ogImage: {
+    src: '/og.png',
+    alt: 'Luca Rovito: Computer Engineering student building AI tools.',
+  },
   lang: 'en',
   title: 'Luca Rovito · Dev Hub',
   description: 'Luca Rovito: Computer Engineering student building AI tools. Projects and links.',
@@ -71,6 +79,7 @@ export const site: SiteConfig = {
       status: { label: 'Coming soon', tone: 'soon' },
       note: { text: 'Launching 8 January 2027', datetime: '2027-01-08' },
       featured: true,
+      hidden: true, // revealed at launch
       // href: 'https://github.com/LucaRovito60/tokenmap', // when the repo is public
     },
     {

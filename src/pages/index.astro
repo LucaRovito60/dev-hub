@@ -5,8 +5,9 @@ import ProjectCard from '../components/ProjectCard.astro';
 import LinkCard from '../components/LinkCard.astro';
 import { site } from '../site.config';
 
-const featured = site.projects.filter((p) => p.featured);
-const others = site.projects.filter((p) => !p.featured);
+const visible = site.projects.filter((p) => !p.hidden);
+const featured = visible.filter((p) => p.featured);
+const others = visible.filter((p) => !p.featured);
 ---
 
 <Layout>
