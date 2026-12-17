@@ -39,7 +39,12 @@ public/            # favicon, og image
 
 ## Commands
 
-Filled in after scaffolding: `npm run dev`, `npm run build`, `npm run preview`.
+- `npm install`: install dependencies (Node >= 22).
+- `npm run dev`: local dev server with hot reload at http://localhost:4321.
+- `npm run build`: static build into `dist/` (this is what Vercel runs).
+- `npm run preview`: serve the built `dist/` locally to check the production output.
+
+Tailwind v4 is wired through the `@tailwindcss/vite` plugin in `astro.config.mjs`; the CSS entry is `src/styles/global.css`, imported by `src/layouts/Layout.astro`.
 
 ## Working style
 
