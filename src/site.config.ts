@@ -22,6 +22,8 @@ export interface Project {
     /** Machine-readable date (YYYY-MM-DD) if `text` is a date. */
     datetime?: string;
   };
+  /** A one-line command to try the project, shown in monospace. */
+  command?: string;
   /** Small chips with the main technologies. */
   tags?: string[];
   /** Leave undefined while there is nothing public to link to. */
@@ -95,7 +97,7 @@ export const site: SiteConfig = {
     items: [
       'Building Hybrid AI, an AI copilot for trading',
       'Studying Computer Engineering',
-      'Shipping TokenMap, a token map of your repo for AI coding agents',
+      'Shipping TokenMap: v1.1 is out on npm',
     ],
   },
 
@@ -112,10 +114,10 @@ export const site: SiteConfig = {
     {
       name: 'TokenMap',
       description:
-        "See where your repo's tokens go: a terminal summary and a zoomable treemap, 100% local. Find the heavy files before an AI coding agent reads them.",
-      status: { label: 'Public preview · v0.9', tone: 'soon' },
-      note: { text: 'Launching 8 January 2027', datetime: '2027-01-08' },
-      tags: ['TypeScript', 'Node.js', 'CLI', 'npm'],
+        "See where your repo's tokens go: one command, 100% local. A terminal summary and an interactive treemap flag the large files and the noise before an AI coding agent reads them.",
+      status: { label: 'Stable · v1.1', tone: 'live' },
+      command: 'npx repo-tokenmap .',
+      tags: ['TypeScript', 'Node.js', 'CLI', 'Claude Code skill'],
       href: 'https://github.com/LucaRovito60/repo-tokenmap',
     },
     {

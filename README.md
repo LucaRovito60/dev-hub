@@ -40,7 +40,7 @@ Everything lives in `src/site.config.ts`, typed so your editor tells you what is
 | `ogImage` | `src` and `alt` of the link-preview image in `public/`. |
 | `lang`, `title`, `description` | Page language, browser tab title and link-preview text. |
 | `profile` | `name`, one-line `tagline` and `initials` for the avatar. |
-| `projects` | Cards with `name`, `description`, `status` (`soon`, `wip` or `live` tone), optional `note` (e.g. a launch date), optional `href`. Set `featured: true` for the large card, `hidden: true` to keep it off the page for now. |
+| `projects` | Cards with `name`, `description`, `status` (`soon`, `wip` or `live` tone), optional `note` (e.g. a launch date), optional `command` (shown in monospace), optional `tags` and `href`. Set `featured: true` for the large card, `hidden: true` to keep it off the page for now. |
 | `links` | Social tiles: `label`, `handle`, `href`, `icon` (`github` or `instagram`). |
 | `footer` | Small text at the bottom. |
 
