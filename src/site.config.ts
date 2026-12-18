@@ -121,6 +121,14 @@ export const site: SiteConfig = {
       href: 'https://github.com/LucaRovito60/repo-tokenmap',
     },
     {
+      name: 'TokenMap Index',
+      description:
+        'How many tokens do popular open-source repos weigh, and how much of it is noise? A weekly scan of 20 repos built with TokenMap, with treemaps and README badges.',
+      status: { label: 'Live · updated weekly', tone: 'live' },
+      tags: ['Astro', 'TypeScript', 'GitHub Actions', 'GitHub Pages'],
+      href: 'https://lucarovito60.github.io/tokenmap-index/',
+    },
+    {
       name: 'DocMind',
       description:
         'Local multi-agent system to load and query large sets of documents. Runs 100% offline on Apple Silicon: no data leaves the machine.',

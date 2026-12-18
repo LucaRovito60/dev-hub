@@ -15,6 +15,14 @@ const others = visible.filter((p) => !p.featured);
 // The first two links sit next to the "Now" card on wide screens, the rest next to "Stack".
 const topLinks = site.links.slice(0, 2);
 const moreLinks = site.links.slice(2);
+
+// The last link tile stretches to close the row it ends on, so the grid has no holes.
+// Width used after the featured block: 2 per project, 2 for Stack, 1 per link.
+const used = others.length * 2 + (site.stack ? 2 : 0) + moreLinks.length;
+const mobileSpan = moreLinks.length % 2 === 1 ? 'col-span-2' : 'col-span-1';
+const desktopSpans = ['md:col-span-1', 'md:col-span-2', 'md:col-span-3', 'md:col-span-4'];
+const desktopSpan = desktopSpans[(4 - (used % 4)) % 4];
+const linkClass = (i: number) => (i === moreLinks.length - 1 ? `${mobileSpan} ${desktopSpan}` : 'col-span-1');
 ---
 
 <Layout>
@@ -34,8 +42,7 @@ const moreLinks = site.links.slice(2);
       {site.stack && <StackCard stack={site.stack} class="col-span-2" />}
       {
         moreLinks.map((link, i) => (
-          // An odd last tile stretches so the row has no hole.
-          <LinkCard link={link} class={moreLinks.length % 2 === 1 && i === moreLinks.length - 1 ? 'col-span-2' : 'col-span-1'} />
+          <LinkCard link={link} class={linkClass(i)} />
         ))
       }
 
