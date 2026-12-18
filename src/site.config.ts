@@ -105,9 +105,10 @@ export const site: SiteConfig = {
     {
       name: 'Hybrid AI',
       description:
-        'My main project: technical-analysis tools with a broker-style dashboard, live prices and indicator charts for indices, forex, commodities, stocks and crypto.',
+        'My main project: a copilot for reading the market. It publishes readings from a proprietary analysis method on a free Telegram channel; the decisions stay yours. Full site coming soon.',
       status: { label: 'Work in progress', tone: 'wip' },
       tags: ['Python', 'FastAPI', 'PostgreSQL', 'Docker'],
+      href: 'https://hybridaipro.com/',
       featured: true,
       art: 'chart',
     },
