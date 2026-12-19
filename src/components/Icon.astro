@@ -35,6 +35,9 @@ const { name, class: className = 'size-5' } = Astro.props;
       <path d="M17.5 6.5h.01" />
     </>
   )}
+  {name === 'tiktok' && (
+    <path d="M21 8a5 5 0 0 1-5-5h-4v12.5a2.5 2.5 0 1 1-2.5-2.5V9a6.5 6.5 0 1 0 6.5 6.5V8.7A9 9 0 0 0 21 10z" />
+  )}
   {name === 'linkedin' && (
     <>
       <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />

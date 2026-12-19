@@ -6,7 +6,7 @@
 /** Visual tone of a project's status badge. */
 export type StatusTone = 'soon' | 'wip' | 'live';
 
-export type IconName = 'github' | 'instagram' | 'linkedin' | 'x' | 'mail' | 'arrow' | 'pin';
+export type IconName = 'github' | 'instagram' | 'tiktok' | 'linkedin' | 'x' | 'mail' | 'arrow' | 'pin';
 
 export interface Project {
   name: string;
@@ -182,9 +182,15 @@ export const site: SiteConfig = {
     },
     {
       label: 'Instagram',
-      handle: '@luca__r__',
-      href: 'https://www.instagram.com/luca__r__/',
+      handle: '@lucarovito.dev',
+      href: 'https://www.instagram.com/lucarovito.dev/',
       icon: 'instagram',
+    },
+    {
+      label: 'TikTok',
+      handle: '@lucarovito.dev',
+      href: 'https://www.tiktok.com/@lucarovito.dev',
+      icon: 'tiktok',
     },
   ],
 
