@@ -44,7 +44,7 @@ Everything lives in `src/site.config.ts`, typed so your editor tells you what is
 | `now` | Optional "what I'm doing now" card: `title` and a list of `items`. |
 | `projects` | Cards with `name`, optional `description`, `status` (`label` plus a `soon`, `wip` or `live` tone), optional `note` (e.g. a launch date), `command` (shown in monospace), `tags` and `href`. `featured: true` makes the large card, `art: 'chart'` adds a decorative chart, `hidden: true` keeps a project in the config but off the page. |
 | `stack` | Optional card with your tools as chips: `title` and `items`. |
-| `links` | Social tiles: `label`, `handle`, `href`, `icon` (`github`, `linkedin`, `instagram`, `tiktok`, `x` or `mail`). |
+| `links` | Social tiles: `label`, `handle`, `href`, `icon` (`github`, `linkedin`, `instagram`, `tiktok`, `youtube`, `x` or `mail`). |
 | `contact` | Optional wide email card: `title`, `text`, `email`. |
 | `footer` | `text` plus an optional `link` (`label`, `href`). |
 
