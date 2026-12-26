@@ -130,6 +130,14 @@ export const site: SiteConfig = {
       href: 'https://lucarovito60.github.io/tokenmap-index/',
     },
     {
+      name: 'SameBand',
+      description:
+        'CDMA you can see: an interactive lab where several radios share one band and multiuser detection recovers the weak one. Runs entirely in the browser, checked against theory.',
+      status: { label: 'Live · v0.1', tone: 'live' },
+      tags: ['Svelte', 'TypeScript', 'Python', 'Web Workers'],
+      href: 'https://lucarovito60.github.io/sameband/',
+    },
+    {
       name: 'DocMind',
       description:
         'Local multi-agent system to load and query large sets of documents. Runs 100% offline on Apple Silicon: no data leaves the machine.',
