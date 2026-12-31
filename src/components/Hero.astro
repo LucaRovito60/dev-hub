@@ -1,0 +1,182 @@
+---
+import type { SiteConfig } from '../site.config';
+import BrandDots from './BrandDots.astro';
+import Icon from './Icon.astro';
+import ProjectArt from './ProjectArt.astro';
+
+interface Props {
+  profile: SiteConfig['profile'];
+  /** One-line command shown on the floating terminal tile. */
+  command?: string;
+}
+
+const { profile, command } = Astro.props;
+---
+
+<header class="hero relative isolate overflow-hidden pt-9 sm:pt-12">
+  <div class="mx-auto max-w-5xl px-4 sm:px-6 md:grid md:grid-cols-[1.1fr_1fr] md:items-center md:gap-6">
+    <div>
+      <p class="flex items-center gap-2.5 font-bold">
+        <BrandDots class="size-4" />
+        {profile.handle}
+      </p>
+      <h1 class="title mt-5 text-[clamp(3.1rem,15.5vw,5.75rem)] md:mt-8 md:text-[clamp(3.5rem,8.4vw,5.75rem)]">
+        {profile.name}
+        <span class="text-accent block text-[0.8em]">{profile.headline}</span>
+      </h1>
+      <p class="mt-5 max-w-md text-pretty text-lg leading-relaxed text-[#c9ccd6]">{profile.tagline}</p>
+      <p class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-sm text-muted">
+        {profile.location && <span class="flex w-full items-center gap-1.5 sm:w-auto"><Icon name="pin" class="size-4" />{profile.location}</span>}
+        {profile.interests?.map((interest) => <span>{interest}</span>)}
+      </p>
+    </div>
+
+    <!-- Purely decorative: tiles from the projects floating over the grid. -->
+    <div class="scene" aria-hidden="true">
+      <div class="rig">
+        <div class="tile window"><i></i><i></i><i></i></div>
+        <div class="tile chart"><ProjectArt name="candles" /></div>
+        <div class="tile me">
+          {profile.avatar ? <img src={profile.avatar.src} alt="" /> : <span class="title">{profile.initials}</span>}
+        </div>
+        <div class="tile map"><ProjectArt name="treemap" /></div>
+        {command && <div class="tile cmd">{command}</div>}
+      </div>
+    </div>
+  </div>
+  <div class="floor -z-10"></div>
+</header>
+
+<style>
+  .hero {
+    --floor-h: 15rem;
+  }
+  /* The glow fades out before the bottom edge, so the hero melts into the page. */
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -20;
+    mask: linear-gradient(180deg, #000 60%, transparent);
+    background:
+      radial-gradient(38rem 24rem at 78% 58%, rgb(112 92 214 / 0.34), transparent 70%),
+      radial-gradient(30rem 20rem at 100% 0%, rgb(60 90 150 / 0.22), transparent 70%);
+  }
+
+  /* On wide screens the grid stays on the scene side, away from the text. */
+  @media (min-width: 48rem) {
+    .hero {
+      --floor-h: 22rem;
+    }
+    .hero > .floor {
+      left: 45%;
+      mask:
+        linear-gradient(90deg, transparent, #000 35%),
+        linear-gradient(180deg, transparent, #000 45%, #000 60%, transparent);
+      mask-composite: intersect;
+    }
+  }
+
+  /* All sizes are in em, so the whole scene scales with this font size. */
+  .scene {
+    font-size: clamp(0.62rem, 3vw, 0.8rem);
+    height: 24em;
+    display: grid;
+    place-items: center;
+    perspective: 62em;
+  }
+  .rig {
+    position: relative;
+    width: 27em;
+    height: 18em;
+    transform-style: preserve-3d;
+    transform: rotateX(7deg) rotateY(-24deg);
+  }
+  .tile {
+    position: absolute;
+    border: 1px solid #3a3f58;
+    border-radius: 1.1em;
+    background: #171a23;
+    box-shadow: 0 1.4em 3em rgb(0 0 0 / 0.45);
+  }
+  .tile :global(svg) {
+    display: block;
+    width: 100%;
+  }
+  .window {
+    inset: 0;
+    transform: translateZ(-6em);
+    background: rgb(23 26 35 / 0.55);
+    padding: 1em;
+    display: flex;
+    gap: 0.5em;
+  }
+  .window i {
+    width: 0.7em;
+    height: 0.7em;
+    border-radius: 50%;
+    background: #3a3f58;
+  }
+  .me {
+    left: 7em;
+    top: 2.6em;
+    width: 13em;
+    height: 13em;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-color: #8f83d8;
+    background: radial-gradient(circle at 50% 40%, #1e2333, #0d0f16);
+    box-shadow: 0 0 4.5em rgb(150 130 240 / 0.45);
+  }
+  .me span {
+    font-size: 6.4em;
+    background: linear-gradient(45deg, #94cff9 15%, #beb5f8 50%, #dea4ee 80%);
+    background-clip: text;
+    color: transparent;
+    padding: 0 0.06em;
+  }
+  .me img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .chart {
+    right: -1.5em;
+    top: -1.2em;
+    width: 12em;
+    padding: 1em;
+    transform: translateZ(4em);
+  }
+  .map {
+    left: -1em;
+    bottom: 2.2em;
+    width: 11.5em;
+    padding: 0.7em;
+    transform: translateZ(6em);
+  }
+  .cmd {
+    right: 0;
+    bottom: -0.6em;
+    padding: 0.75em 1.1em;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 1.05em;
+    color: #0a0b10;
+    background: #f3f4f8;
+    border-color: #fff;
+    transform: translateZ(8em);
+  }
+
+  /* One slow camera move, like the opening shot of a reel. It plays once and stops. */
+  @media (prefers-reduced-motion: no-preference) {
+    .rig {
+      animation: camera 1.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+  }
+  @keyframes camera {
+    from {
+      transform: rotateX(24deg) rotateY(-64deg) scale(0.86);
+    }
+  }
+</style>

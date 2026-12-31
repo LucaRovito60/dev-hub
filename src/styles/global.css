@@ -1,15 +1,136 @@
 @import "tailwindcss";
 
-/* Shared look of every Bento tile. */
+@font-face { font-family: "Inter Display"; src: url("/fonts/inter-display-black.woff2") format("woff2"); font-weight: 900; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/fonts/inter-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/fonts/inter-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("/fonts/jetbrains-mono-medium.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
+/* Design tokens: change these to re-skin the whole page. */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Inter Display", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-ink: #0a0b10;
+  --color-surface: #13151c;
+  --color-line: #242733;
+  --color-fg: #f3f4f8;
+  --color-muted: #9a9eab;
+  --color-sky: #94cff9;
+  --color-lavender: #beb5f8;
+  --color-rose: #dea4ee;
+  --color-amber: #e1ae41;
+}
+
+:root {
+  --accent: linear-gradient(90deg, var(--color-sky) 0%, var(--color-lavender) 55%, var(--color-rose) 100%);
+}
+
+/* Big, tight titles. */
+@utility title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  text-wrap: balance;
+}
+
+/* The gradient marks the one thing to look at: keep it to a few words per screen. */
+@utility text-accent {
+  background: var(--accent);
+  background-clip: text;
+  color: transparent;
+  /* Room for descenders and the last tight letter, which background-clip would cut. */
+  padding: 0 0.06em 0.14em 0;
+  margin-bottom: -0.14em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+@utility bg-accent {
+  background: var(--accent);
+}
+
+/* Shared look of every tile. The border is a second background, so it can turn into a gradient. */
 @utility card {
-  @apply rounded-3xl bg-neutral-900 p-5 ring-1 ring-white/10 sm:p-6;
+  --edge: linear-gradient(var(--color-line), var(--color-line));
+  position: relative;
+  border: 1px solid transparent;
+  border-radius: 1.5rem;
+  background:
+    linear-gradient(180deg, #171a23, var(--color-surface)) padding-box,
+    var(--edge) border-box;
 }
 
-@utility card-featured {
-  @apply bg-gradient-to-br from-emerald-500/15 via-neutral-900 to-neutral-900 ring-emerald-400/25;
-}
-
-/* Clickable tiles: hover lift and a clearly visible keyboard focus ring. */
+/* Clickable tiles light up their edge on hover and on keyboard focus. */
 @utility card-link {
-  @apply transition hover:bg-neutral-800/80 hover:ring-white/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-400 motion-safe:hover:-translate-y-0.5;
+  &:hover,
+  &:focus-visible {
+    --edge: var(--accent);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--color-lavender);
+    outline-offset: 4px;
+  }
+}
+
+/* Segmented bar on top of the page: it fills while you scroll. CSS only. */
+.progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
+  height: 3px;
+  margin: 10px max(1rem, calc((100vw - 64rem) / 2 + 1.5rem)) 0;
+  display: none;
+  background: rgb(255 255 255 / 0.16);
+  --gap: 6px;
+  --seg: calc((100% + var(--gap)) / 8);
+  mask: repeating-linear-gradient(90deg, #000 0 calc(var(--seg) - var(--gap)), transparent calc(var(--seg) - var(--gap)) var(--seg));
+}
+.progress::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform-origin: left;
+}
+@supports (animation-timeline: scroll()) {
+  .progress { display: block; }
+  .progress::before {
+    /* Longhands on purpose: the CSS minifier would merge the shorthand into invalid CSS. */
+    animation-name: fill;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes fill {
+  from { transform: scaleX(0.04); }
+  to { transform: scaleX(1); }
+}
+
+/* Perspective grid that fades into the horizon. */
+.floor {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--floor-h, 50%);
+  overflow: hidden;
+  perspective: 260px;
+  perspective-origin: 50% 0;
+  pointer-events: none;
+  mask: linear-gradient(180deg, transparent, #000 45%, #000 60%, transparent);
+}
+.floor::before {
+  content: "";
+  position: absolute;
+  left: -100%;
+  right: -100%;
+  top: 0;
+  height: 300%;
+  transform: rotateX(72deg);
+  transform-origin: 50% 0;
+  background:
+    linear-gradient(90deg, #7d6ce0 1.5px, transparent 1.5px) 50% 0 / 56px 56px,
+    linear-gradient(180deg, #7d6ce0 1.5px, transparent 1.5px) 50% 0 / 56px 56px;
+  opacity: 0.6;
 }

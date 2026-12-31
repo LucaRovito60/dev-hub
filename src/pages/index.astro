@@ -1,69 +1,52 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import ProfileCard from '../components/ProfileCard.astro';
+import Hero from '../components/Hero.astro';
 import NowCard from '../components/NowCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import StackCard from '../components/StackCard.astro';
-import LinkCard from '../components/LinkCard.astro';
+import LinksCard from '../components/LinksCard.astro';
 import ContactCard from '../components/ContactCard.astro';
 import { site } from '../site.config';
 
 const visible = site.projects.filter((p) => !p.hidden);
 const featured = visible.filter((p) => p.featured);
 const others = visible.filter((p) => !p.featured);
+const command = visible.find((p) => p.command)?.command;
 
-// The first two links sit next to the "Now" card on wide screens, the rest next to "Stack".
-const topLinks = site.links.slice(0, 2);
-const moreLinks = site.links.slice(2);
-
-// The last link tile stretches to close the row it ends on, so the grid has no holes.
-// Width used after the featured block: 2 per project, 2 for Stack, 1 per link.
-const used = others.length * 2 + (site.stack ? 2 : 0) + moreLinks.length;
-const mobileSpan = moreLinks.length % 2 === 1 ? 'col-span-2' : 'col-span-1';
-const desktopSpans = ['md:col-span-1', 'md:col-span-2', 'md:col-span-3', 'md:col-span-4'];
-const desktopSpan = desktopSpans[(4 - (used % 4)) % 4];
-const linkClass = (i: number) => (i === moreLinks.length - 1 ? `${mobileSpan} ${desktopSpan}` : 'col-span-1');
+// Two half-width tiles per row: an odd last one stretches, so the grid has no holes.
+const halfSpan = (i: number, total: number) => (total % 2 === 1 && i === total - 1 ? 'md:col-span-6' : 'md:col-span-3');
+const extras = [site.now, site.stack].filter(Boolean).length;
 ---
 
 <Layout>
-  <main class="mx-auto max-w-4xl px-4 py-8 sm:px-6 sm:py-16">
-    <!--
-      Bento grid: 2 columns on phones, 4 on wider screens.
-      grid-flow-dense lets small tiles fill gaps left by the big ones.
-    -->
-    <div class="grid grid-flow-dense grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
-      <ProfileCard profile={site.profile} class="col-span-2 md:row-span-2" />
-      {site.now && <NowCard now={site.now} class="col-span-2" />}
-      {topLinks.map((link) => <LinkCard link={link} class="col-span-1" />)}
+  <div class="progress" aria-hidden="true"></div>
+  <Hero profile={site.profile} command={command} />
 
-      {featured.map((project) => <ProjectCard project={project} class="col-span-2 md:row-span-2" />)}
-      {others.map((project) => <ProjectCard project={project} class="col-span-2" />)}
+  <main class="mx-auto max-w-5xl px-4 pt-6 pb-10 sm:px-6">
+    <!-- Bento grid: one column on phones, six on wider screens. -->
+    <div class="grid gap-4 md:grid-cols-6 md:gap-5">
+      {featured.map((project) => <ProjectCard project={project} class="md:col-span-4" />)}
+      <LinksCard title={site.linksTitle} links={site.links} class:list={['py-3 md:py-0', featured.length % 2 ? 'md:col-span-2' : 'md:col-span-6']} />
 
-      {site.stack && <StackCard stack={site.stack} class="col-span-2" />}
-      {
-        moreLinks.map((link, i) => (
-          <LinkCard link={link} class={linkClass(i)} />
-        ))
-      }
+      {others.map((project, i) => <ProjectCard project={project} class={halfSpan(i, others.length)} />)}
 
-      {site.contact && <ContactCard contact={site.contact} class="col-span-2 md:col-span-4" />}
+      {site.now && <NowCard now={site.now} class={halfSpan(0, extras)} />}
+      {site.stack && <StackCard stack={site.stack} class={halfSpan(extras - 1, extras)} />}
+      {site.contact && <ContactCard contact={site.contact} class="md:col-span-6" />}
     </div>
-
-    <footer class="mt-8 text-center text-sm text-neutral-400">
-      {site.footer.text}
-      {
-        site.footer.link && (
-          <>
-            {' · '}
-            <a
-              href={site.footer.link.href}
-              class="underline decoration-neutral-600 underline-offset-4 hover:text-neutral-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
-            >
-              {site.footer.link.label}
-            </a>
-          </>
-        )
-      }
-    </footer>
   </main>
+
+  <footer class="pb-10 text-center font-mono text-sm text-muted">
+    {site.footer.text}
+    {
+      site.footer.link && (
+        <a
+          href={site.footer.link.href}
+          class="ml-3 underline decoration-line underline-offset-4 hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavender"
+        >
+          {site.footer.link.label}
+        </a>
+      )
+    }
+  </footer>
 </Layout>

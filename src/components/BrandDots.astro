@@ -1,0 +1,14 @@
+---
+/** The four coloured tiles used as a signature next to the name. */
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<svg class={className} viewBox="0 0 29 29" aria-hidden="true" focusable="false">
+  <rect width="12" height="12" rx="3" fill="#87c5ea"></rect>
+  <rect x="17" width="12" height="12" rx="3" fill="#b4a8f0"></rect>
+  <rect y="17" width="12" height="12" rx="3" fill="#e1ae41"></rect>
+  <rect x="17" y="17" width="12" height="12" rx="3" fill="#dea4ee"></rect>
+</svg>

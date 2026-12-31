@@ -8,15 +8,16 @@ import { site } from '../site.config';
 export const GET: APIRoute = () => {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#34d399"/>
-      <stop offset="1" stop-color="#0ea5e9"/>
+    <linearGradient id="g" x1="0" y1="1" x2="1" y2="0">
+      <stop offset=".1" stop-color="#94cff9"/>
+      <stop offset=".5" stop-color="#beb5f8"/>
+      <stop offset=".85" stop-color="#dea4ee"/>
     </linearGradient>
   </defs>
-  <circle cx="32" cy="32" r="32" fill="url(#g)"/>
+  <rect width="64" height="64" rx="16" fill="#11131b"/>
   <text x="32" y="33" text-anchor="middle" dominant-baseline="central"
-    font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="26" font-weight="700"
-    fill="#0a0a0a">${site.profile.initials}</text>
+    font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif" font-size="34" font-weight="900" letter-spacing="-2"
+    fill="url(#g)">${site.profile.initials}</text>
 </svg>`;
   return new Response(svg, { headers: { 'Content-Type': 'image/svg+xml' } });
 };

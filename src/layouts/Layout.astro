@@ -4,16 +4,20 @@ import { site } from '../site.config';
 ---
 
 <!doctype html>
-<html lang={site.lang} class="bg-neutral-950 text-neutral-100 antialiased">
+<html lang={site.lang} class="bg-ink text-fg antialiased">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="theme-color" content="#0a0b10" />
     <title>{site.title}</title>
     <meta name="description" content={site.description} />
     <link rel="canonical" href={site.url} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Load the two fonts of the first screen early, so the text does not jump. -->
+    <link rel="preload" href="/fonts/inter-display-black.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-regular.woff2" as="font" type="font/woff2" crossorigin />
 
     <!-- Open Graph: the preview shown when the link is shared -->
     <meta property="og:type" content="website" />

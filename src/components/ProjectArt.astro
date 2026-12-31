@@ -1,0 +1,102 @@
+---
+/**
+ * Decorative illustrations for project cards, drawn as inline SVG (no image requests).
+ * Gradient = the thing to look at, amber = heavy or noisy, grey = everything else.
+ */
+import type { ArtName } from '../site.config';
+
+interface Props {
+  name: ArtName;
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+const grad = `art-${name}`;
+
+// Candles as [open, close, high, low], 0-100 from the bottom. Goes up, sideways and down on purpose.
+const candles = [
+  [34, 46, 52, 28], [46, 40, 50, 34], [40, 56, 62, 38], [56, 70, 76, 52], [70, 64, 74, 58], [64, 78, 86, 60],
+  [78, 72, 82, 66], [72, 74, 80, 64], [74, 58, 76, 52], [58, 62, 68, 50], [62, 44, 64, 38], [44, 50, 56, 36],
+];
+
+const wave = (amp: number, cycles: number, phase: number, mid = 55) =>
+  Array.from({ length: 161 }, (_, i) => {
+    const x = i * 2;
+    const y = mid - amp * Math.sin((i / 160) * cycles * 2 * Math.PI + phase);
+    return `${i ? 'L' : 'M'}${x},${y.toFixed(1)}`;
+  }).join('');
+
+// Treemap tiles: x, y, width, height, colour.
+const tiles: [number, number, number, number, string][] = [
+  [0, 0, 128, 110, '#e1ae41'], [132, 0, 92, 62, '#87c5ea'], [228, 0, 92, 40, '#b4a8f0'],
+  [132, 66, 56, 44, '#b4a8f0'], [192, 66, 32, 44, '#dea4ee'], [228, 44, 52, 66, '#dea4ee'],
+  [284, 44, 36, 30, '#87c5ea'], [284, 78, 36, 32, '#e1ae41'],
+];
+
+// Ranking bars: useful share, noisy share (out of 320).
+const bars = [[210, 96], [188, 52], [150, 60], [128, 22], [84, 30]];
+---
+
+<svg class={className} viewBox="0 0 320 110" fill="none" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id={grad} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={name === 'documents' ? 66 : 320} y2="0">
+      <stop offset="0" stop-color="#94cff9"></stop>
+      <stop offset=".55" stop-color="#beb5f8"></stop>
+      <stop offset="1" stop-color="#dea4ee"></stop>
+    </linearGradient>
+  </defs>
+
+  {
+    name === 'candles' &&
+      candles.map(([o, c, hi, lo], i) => {
+        const x = 14 + i * 26.5;
+        const y = (v: number) => 110 - v * 1.2 + 4;
+        const up = c >= o;
+        return (
+          <g stroke={up ? `url(#${grad})` : '#6b7080'} stroke-width="2">
+            <path d={`M${x},${y(hi)}V${y(Math.max(o, c))}M${x},${y(Math.min(o, c))}V${y(lo)}`} />
+            <rect x={x - 7} y={y(Math.max(o, c))} width="14" height={Math.max(3, Math.abs(o - c) * 1.2)} rx="3" fill={up ? `url(#${grad})` : '#171a23'} />
+          </g>
+        );
+      })
+  }
+
+  {name === 'treemap' && tiles.map(([x, y, w, h, fill]) => <rect x={x} y={y} width={w} height={h} rx="7" fill={fill} />)}
+
+  {
+    name === 'ranking' &&
+      bars.map(([useful, noise], i) => (
+        <g transform={`translate(0 ${i * 23})`}>
+          <rect width="320" height="15" rx="5" fill="#242733" />
+          <rect width={useful} height="15" rx="5" fill={`url(#${grad})`} />
+          <rect x={useful + 3} width={noise * 0.7} height="15" rx="5" fill="#e1ae41" />
+        </g>
+      ))
+  }
+
+  {
+    name === 'waves' && (
+      <>
+        <path d={wave(46, 2, 0)} stroke="#4a4f60" stroke-width="2" />
+        <path d={wave(38, 3, 1.2)} stroke="#4a4f60" stroke-width="2" />
+        <path d={wave(42, 4.5, 2.6)} stroke="#4a4f60" stroke-width="2" />
+        <path d={wave(17, 3.5, 0.6)} stroke={`url(#${grad})`} stroke-width="12" opacity=".18" stroke-linecap="round" />
+        <path d={wave(17, 3.5, 0.6)} stroke={`url(#${grad})`} stroke-width="4" stroke-linecap="round" />
+      </>
+    )
+  }
+
+  {
+    name === 'documents' &&
+      [0, 1, 2, 3, 4, 5].map((i) => {
+        const hit = i === 3;
+        const ink = hit ? '#0a0b10' : '#4a4f60';
+        return (
+          <g transform={`translate(${8 + i * 46} ${hit ? 2 : 16}) skewY(-6)`}>
+            <rect y="10" width="66" height="84" rx="7" fill={hit ? `url(#${grad})` : '#1b1e28'} stroke={hit ? 'none' : '#3a3f50'} stroke-width="1.5" />
+            <path d="M12 28H44M12 42H54M12 56H50M12 70H36" stroke={ink} stroke-width="4" stroke-linecap="round" />
+          </g>
+        );
+      })
+  }
+</svg>

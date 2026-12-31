@@ -8,6 +8,9 @@ export type StatusTone = 'soon' | 'wip' | 'live';
 
 export type IconName = 'github' | 'instagram' | 'tiktok' | 'youtube' | 'linkedin' | 'x' | 'mail' | 'arrow' | 'pin';
 
+/** Built-in illustrations, see src/components/ProjectArt.astro. */
+export type ArtName = 'candles' | 'treemap' | 'ranking' | 'waves' | 'documents';
+
 export interface Project {
   name: string;
   /** One or two short sentences. Optional while a project is still under wraps. */
@@ -24,14 +27,14 @@ export interface Project {
   };
   /** A one-line command to try the project, shown in monospace. */
   command?: string;
-  /** Small chips with the main technologies. */
+  /** Main technologies. */
   tags?: string[];
   /** Leave undefined while there is nothing public to link to. */
   href?: string;
   /** Featured projects get the large card. */
   featured?: boolean;
   /** Optional decorative illustration on the card. */
-  art?: 'chart';
+  art?: ArtName;
   /** Keep the project in the config but leave it off the page. */
   hidden?: boolean;
 }
@@ -54,20 +57,26 @@ export interface SiteConfig {
   description: string;
   profile: {
     name: string;
+    /** Short handle shown at the very top, next to the coloured tiles. */
+    handle: string;
+    /** Finishes the sentence started by the name, in the accent gradient. Keep it to 2-4 words. */
+    headline: string;
     tagline: string;
-    /** Shown in the avatar circle (1-2 letters) when there is no photo. */
+    /** Shown on the main hero tile (1-2 letters) when there is no photo. */
     initials: string;
     /** Optional photo in public/, e.g. { src: '/avatar.jpg', alt: 'Portrait of ...' }. */
     avatar?: { src: string; alt: string };
     location?: string;
-    /** Shown as chips under the tagline. */
+    /** Shown under the tagline. */
     interests?: string[];
   };
   /** "What I'm doing now" card. */
   now?: { title: string; items: string[] };
   projects: Project[];
-  /** Tools and languages, shown as chips. */
+  /** Tools and languages. */
   stack?: { title: string; items: string[] };
+  /** Heading above the social links. */
+  linksTitle: string;
   links: SocialLink[];
   /** Wide call-to-action card at the bottom. */
   contact?: { title: string; text: string; email: string };
@@ -86,7 +95,9 @@ export const site: SiteConfig = {
 
   profile: {
     name: 'Luca Rovito',
-    tagline: 'Computer Engineering student building Hybrid AI, a trading copilot, and other AI tools.',
+    handle: 'lucarovito.dev',
+    headline: 'builds AI tools.',
+    tagline: 'Computer Engineering student working on Hybrid AI, a trading copilot, and a few open-source projects.',
     initials: 'LR',
     location: 'Lecce, Italy',
     interests: ['Finance', 'AI', 'Cybersecurity'],
@@ -110,7 +121,7 @@ export const site: SiteConfig = {
       tags: ['Python', 'FastAPI', 'PostgreSQL', 'Docker'],
       href: 'https://hybridaipro.com/',
       featured: true,
-      art: 'chart',
+      art: 'candles',
     },
     {
       name: 'TokenMap',
@@ -120,6 +131,7 @@ export const site: SiteConfig = {
       command: 'npx repo-tokenmap .',
       tags: ['TypeScript', 'Node.js', 'CLI', 'Claude Code skill'],
       href: 'https://github.com/LucaRovito60/repo-tokenmap',
+      art: 'treemap',
     },
     {
       name: 'TokenMap Index',
@@ -128,6 +140,7 @@ export const site: SiteConfig = {
       status: { label: 'Live · updated weekly', tone: 'live' },
       tags: ['Astro', 'TypeScript', 'GitHub Actions', 'GitHub Pages'],
       href: 'https://lucarovito60.github.io/tokenmap-index/',
+      art: 'ranking',
     },
     {
       name: 'SameBand',
@@ -136,6 +149,7 @@ export const site: SiteConfig = {
       status: { label: 'Live · v0.1', tone: 'live' },
       tags: ['Svelte', 'TypeScript', 'Python', 'Web Workers'],
       href: 'https://lucarovito60.github.io/sameband/',
+      art: 'waves',
     },
     {
       name: 'DocMind',
@@ -144,6 +158,7 @@ export const site: SiteConfig = {
       status: { label: 'Open source', tone: 'live' },
       tags: ['Python', 'LangChain', 'ChromaDB', 'Gradio'],
       href: 'https://github.com/LucaRovito60/docmind',
+      art: 'documents',
     },
     {
       name: 'Mind the Gap',
@@ -175,6 +190,7 @@ export const site: SiteConfig = {
     ],
   },
 
+  linksTitle: 'Follow along',
   links: [
     {
       label: 'GitHub',

@@ -1,0 +1,38 @@
+---
+import type { SocialLink } from '../site.config';
+import Icon from './Icon.astro';
+
+interface Props {
+  title: string;
+  links: SocialLink[];
+  class?: string;
+}
+
+const { title, links, class: className } = Astro.props;
+---
+
+<nav class:list={['flex flex-col', className]} aria-labelledby="links-title">
+  <h2 id="links-title" class="title mb-4 text-3xl">{title}</h2>
+  <ul class="flex grow flex-col gap-2.5">
+    {
+      links.map((link) => (
+        <li class="flex grow">
+          <a
+            href={link.href}
+            target="_blank"
+            rel="me noopener noreferrer"
+            class="card card-link flex min-h-16 grow items-center gap-3.5 rounded-2xl px-4"
+          >
+            <span class="tile grid size-9 shrink-0 place-items-center rounded-lg bg-accent text-ink">
+              <Icon name={link.icon} class="size-5" />
+            </span>
+            <span class="min-w-0">
+              <span class="block font-bold">{link.label}</span>
+              <span class="block truncate font-mono text-sm text-muted">{link.handle}</span>
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
