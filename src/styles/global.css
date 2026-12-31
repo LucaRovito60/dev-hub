@@ -74,6 +74,19 @@
   }
 }
 
+/* Darkens the content that scrolls under the progress bar, so the bar stays readable. */
+@supports (animation-timeline: scroll()) {
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 9;
+    height: 2.5rem;
+    background: linear-gradient(180deg, var(--color-ink) 35%, transparent);
+    pointer-events: none;
+  }
+}
+
 /* Segmented bar on top of the page: it fills while you scroll. CSS only. */
 .progress {
   position: fixed;
@@ -127,10 +140,102 @@
   right: -100%;
   top: 0;
   height: 300%;
-  transform: rotateX(72deg);
+  transform: rotateX(72deg) translateY(-56px);
   transform-origin: 50% 0;
   background:
     linear-gradient(90deg, #7d6ce0 1.5px, transparent 1.5px) 50% 0 / 56px 56px,
     linear-gradient(180deg, #7d6ce0 1.5px, transparent 1.5px) 50% 0 / 56px 56px;
   opacity: 0.6;
+}
+
+/*
+ * Motion. Everything is CSS, runs only if the visitor accepts motion, and moves
+ * transform and opacity so phones stay smooth. Browsers without scroll-driven
+ * animations simply show the finished page.
+ *
+ * The scroll-driven rules use longhands on purpose: the minifier would merge
+ * the shorthand with animation-timeline into invalid CSS.
+ */
+@property --angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The grid runs towards the viewer: one cell per loop, so the seam is invisible. */
+  .floor::before {
+    animation: floor-run 2.4s linear infinite;
+  }
+
+  /* A light travels along the edge of the featured card. */
+  .card-featured {
+    --edge: conic-gradient(from var(--angle), var(--color-line) 0 62%, var(--color-sky) 76%, var(--color-lavender) 84%, var(--color-rose) 92%, var(--color-line));
+    animation: edge-run 6s linear infinite;
+  }
+
+  .card-link {
+    transition: translate 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s;
+    &:hover {
+      translate: 0 -6px;
+      box-shadow: 0 24px 60px -20px rgb(150 130 240 / 0.45);
+    }
+    &:active {
+      translate: 0 0;
+      scale: 0.985;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    /* Tiles stand up from the floor as they enter the screen. */
+    .rise {
+      view-timeline-name: --tile;
+    }
+    .rise > * {
+      animation-name: rise;
+      animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1);
+      animation-fill-mode: both;
+      animation-timeline: --tile;
+      animation-range-start: entry 0%;
+      animation-range-end: entry 65%;
+      transform-origin: 50% 100%;
+    }
+
+    /* Illustrations build themselves piece by piece: --i is the order. */
+    .rise .build {
+      animation-fill-mode: both;
+      animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+      animation-timeline: --tile;
+      animation-range-start: cover calc(8% + var(--i) * 1.6%);
+      animation-range-end: cover calc(20% + var(--i) * 1.6%);
+      transform-box: fill-box;
+    }
+    .rise .build-grow { animation-name: build-grow; transform-origin: 50% 100%; }
+    .rise .build-pop { animation-name: build-pop; transform-origin: 50% 50%; }
+    .rise .build-fill { animation-name: build-fill; transform-origin: 0 50%; }
+    .rise .build-lift { animation-name: build-lift; }
+  }
+}
+
+@keyframes floor-run {
+  to { transform: rotateX(72deg) translateY(0); }
+}
+@keyframes edge-run {
+  to { --angle: 360deg; }
+}
+@keyframes rise {
+  from { transform: perspective(900px) translateY(70px) rotateX(-22deg) scale(0.94); }
+  to { transform: perspective(900px) translateY(0) rotateX(0) scale(1); }
+}
+@keyframes build-grow {
+  from { opacity: 0; transform: translateY(26px) scaleY(0.1); }
+}
+@keyframes build-pop {
+  from { opacity: 0; transform: scale(0.3); }
+}
+@keyframes build-fill {
+  from { transform: scaleX(0.02); }
+}
+@keyframes build-lift {
+  from { opacity: 0; transform: translateY(46px); }
 }

@@ -13,7 +13,7 @@ interface Props {
 const { profile, command } = Astro.props;
 ---
 
-<header class="hero relative isolate overflow-hidden pt-9 sm:pt-12">
+<header class="hero relative isolate overflow-clip pt-9 sm:pt-12">
   <div class="mx-auto max-w-5xl px-4 sm:px-6 md:grid md:grid-cols-[1.1fr_1fr] md:items-center md:gap-6">
     <div>
       <p class="flex items-center gap-2.5 font-bold">
@@ -33,7 +33,7 @@ const { profile, command } = Astro.props;
 
     <!-- Purely decorative: tiles from the projects floating over the grid. -->
     <div class="scene" aria-hidden="true">
-      <div class="rig">
+      <div class="cam"><div class="rig">
         <div class="tile window"><i></i><i></i><i></i></div>
         <div class="tile chart"><ProjectArt name="candles" /></div>
         <div class="tile me">
@@ -41,9 +41,10 @@ const { profile, command } = Astro.props;
         </div>
         <div class="tile map"><ProjectArt name="treemap" /></div>
         {command && <div class="tile cmd">{command}</div>}
-      </div>
+      </div></div>
     </div>
   </div>
+  <div class="dust -z-10"></div>
   <div class="floor -z-10"></div>
 </header>
 
@@ -168,15 +169,70 @@ const { profile, command } = Astro.props;
     transform: translateZ(8em);
   }
 
-  /* One slow camera move, like the opening shot of a reel. It plays once and stops. */
+  .cam {
+    transform-style: preserve-3d;
+  }
+  .dust {
+    position: absolute;
+    inset: 0 0 -12rem;
+    pointer-events: none;
+    background:
+      radial-gradient(1.5px 1.5px at 30px 40px, #cfd8ff, transparent) 0 0 / 210px 190px,
+      radial-gradient(1px 1px at 120px 150px, #beb5f8, transparent) 0 0 / 170px 230px,
+      radial-gradient(2px 2px at 200px 90px, rgb(148 207 249 / 0.7), transparent) 0 0 / 330px 280px;
+    opacity: 0.55;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
+    /* 1. The tiles fly in and assemble. */
+    .tile {
+      animation: assemble 1.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .me { animation-delay: 0.1s; }
+    .chart { animation-delay: 0.25s; }
+    .map { animation-delay: 0.4s; }
+    .cmd { animation-delay: 0.55s; }
+    /* 2. The camera keeps breathing around them. */
     .rig {
-      animation: camera 1.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation: orbit 7s ease-in-out infinite alternate;
+    }
+    .dust {
+      animation: drift 24s linear infinite alternate;
+    }
+    h1 .text-accent {
+      background-size: 200% 100%;
+      background-image: linear-gradient(90deg, #94cff9, #beb5f8 30%, #dea4ee 50%, #beb5f8 70%, #94cff9);
+      animation: sheen 6s ease-in-out infinite alternate;
+    }
+    /* 3. Scrolling flies the camera through the scene. */
+    @supports (animation-timeline: scroll()) {
+      .cam {
+        animation-name: fly;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(root);
+        animation-range-start: 0px;
+        animation-range-end: 640px;
+      }
     }
   }
-  @keyframes camera {
+  @keyframes assemble {
     from {
-      transform: rotateX(24deg) rotateY(-64deg) scale(0.86);
+      opacity: 0;
+      transform: translate3d(8em, 3em, 16em) rotateX(50deg) rotateZ(12deg);
     }
+  }
+  @keyframes orbit {
+    from { transform: rotateX(10deg) rotateY(-31deg); }
+    to { transform: rotateX(4deg) rotateY(-13deg); }
+  }
+  @keyframes drift {
+    to { transform: translate3d(-40px, -11rem, 0); }
+  }
+  @keyframes sheen {
+    to { background-position: 100% 0; }
+  }
+  @keyframes fly {
+    to { transform: translate3d(0, -4em, 3em) rotateY(38deg) rotateX(-12deg); }
   }
 </style>

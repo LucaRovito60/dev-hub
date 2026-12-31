@@ -23,16 +23,16 @@ const extras = [site.now, site.stack].filter(Boolean).length;
   <Hero profile={site.profile} command={command} />
 
   <main class="mx-auto max-w-5xl px-4 pt-6 pb-10 sm:px-6">
-    <!-- Bento grid: one column on phones, six on wider screens. -->
+    <!-- Bento grid: one column on phones, six on wider screens. Each .rise wrapper tracks the scroll for its card. -->
     <div class="grid gap-4 md:grid-cols-6 md:gap-5">
-      {featured.map((project) => <ProjectCard project={project} class="md:col-span-4" />)}
+      {featured.map((project) => <div class="rise flex md:col-span-4"><ProjectCard project={project} /></div>)}
       <LinksCard title={site.linksTitle} links={site.links} class:list={['py-3 md:py-0', featured.length % 2 ? 'md:col-span-2' : 'md:col-span-6']} />
 
-      {others.map((project, i) => <ProjectCard project={project} class={halfSpan(i, others.length)} />)}
+      {others.map((project, i) => <div class:list={['rise flex', halfSpan(i, others.length)]}><ProjectCard project={project} /></div>)}
 
-      {site.now && <NowCard now={site.now} class={halfSpan(0, extras)} />}
-      {site.stack && <StackCard stack={site.stack} class={halfSpan(extras - 1, extras)} />}
-      {site.contact && <ContactCard contact={site.contact} class="md:col-span-6" />}
+      {site.now && <div class:list={['rise flex', halfSpan(0, extras)]}><NowCard now={site.now} /></div>}
+      {site.stack && <div class:list={['rise flex', halfSpan(extras - 1, extras)]}><StackCard stack={site.stack} /></div>}
+      {site.contact && <div class="rise flex md:col-span-6"><ContactCard contact={site.contact} /></div>}
     </div>
   </main>
 

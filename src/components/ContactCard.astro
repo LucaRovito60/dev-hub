@@ -9,7 +9,7 @@ interface Props {
 const { contact, class: className } = Astro.props;
 ---
 
-<section class:list={['card relative isolate overflow-hidden px-5 py-12 text-center sm:py-16', className]} aria-labelledby="contact-title">
+<section class:list={['card grow relative isolate overflow-clip px-5 py-12 text-center sm:py-16', className]} aria-labelledby="contact-title">
   <h2 id="contact-title" class="title text-4xl sm:text-6xl">{contact.title}</h2>
   <p class="mx-auto mt-4 max-w-md text-pretty text-lg text-[#c9ccd6]">{contact.text}</p>
   <a

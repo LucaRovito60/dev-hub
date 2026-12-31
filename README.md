@@ -9,7 +9,7 @@
 ## Features
 
 - Bento grid layout, dark mode, mobile-first (one column on phones, six on wider screens)
-- 3D hero and a scroll progress bar made with CSS only
+- 3D hero, scroll-driven animations and a progress bar, all in CSS (they switch off for visitors who prefer reduced motion)
 - Ready-made cards: featured and regular projects (illustration, status, tech tags, try-it command), social links, "Now", stack and an email call to action
 - Self-hosted fonts (Inter and JetBrains Mono, SIL Open Font License)
 - All content in a single `src/site.config.ts`
