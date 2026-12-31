@@ -108,7 +108,7 @@ export const site: SiteConfig = {
     items: [
       'Building Hybrid AI, an AI copilot for trading',
       'Studying Computer Engineering',
-      'Shipping TokenMap: v1.1 is out on npm',
+      'Growing on social: one reel a day on Instagram, TikTok and YouTube',
     ],
   },
 
